@@ -15,6 +15,12 @@
 name: tareas-yorga
 region: fra
 
+# Subdominio propio (AUTO-82): CNAME tareas → tareas-yorga-ewv2n.ondigitalocean.app en la zona de grupoyorga.com (Arsys).
+domains:
+  - domain: tareas.grupoyorga.com
+    type: PRIMARY
+    minimum_tls_version: "1.2"
+
 services:
   - name: api
     dockerfile_path: apps/api/Dockerfile
@@ -80,7 +86,7 @@ services:
         type: SECRET
       # URL pública: enlaces de «He olvidado mi contraseña» y marca por defecto de los correos.
       - key: APP_URL
-        value: https://tareas-yorga-ewv2n.ondigitalocean.app
+        value: https://tareas.grupoyorga.com
         scope: RUN_TIME
 
 static_sites:
